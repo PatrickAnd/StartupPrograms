@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F7CFF"/>
+      <stop offset="100%" stop-color="#6D4DE0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Tile background -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+
+  <!-- 2x2 grid of program/app windows -->
+  <rect x="50"  y="50"  width="70" height="70" rx="16" fill="#ffffff"/>
+  <rect x="136" y="50"  width="70" height="70" rx="16" fill="#ffffff"/>
+  <rect x="50"  y="136" width="70" height="70" rx="16" fill="#ffffff"/>
+
+  <!-- Accented "start" tile -->
+  <rect x="136" y="136" width="70" height="70" rx="16" fill="#FFB157"/>
+  <path d="M164,155 L164,187 L188,171 Z" fill="#ffffff"/>
+</svg>

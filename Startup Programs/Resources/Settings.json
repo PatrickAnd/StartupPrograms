@@ -1,0 +1,127 @@
+{
+  "Buttons": [
+    {
+      "Name": "FSD",
+      "Shortcut": "F",
+      "LaunchGroupIds": [ 1, 2 ]
+    },
+    {
+      "Name": "Work",
+      "Shortcut": "W",
+      "LaunchGroupIds": [ 1 ]
+    },
+    {
+      "Name": "Test",
+      "Shortcut": "T",
+      "LaunchGroupIds": [ 5 ]
+    }
+  ],
+  "Devices": [
+    {
+      "Name": "Logitech 915 - Keyboard",
+      "PID": "PID_C539",
+      "VID": "VID_046D",
+      "LaunchGroupIds": [ 3 ]
+    },
+    {
+      "Name": "Logitech 900 - Mouse",
+      "PID": "PID_C541",
+      "VID": "VID_046D",
+      "LaunchGroupIds": [ 3 ]
+    },
+    {
+      "Name": "Steel Series Arctis 7 - Headset",
+      "PID": "PID_1260",
+      "VID": "VID_1038",
+      "LaunchGroupIds": [ 4 ]
+    },
+    {
+      "Name": "Steel Series Arctis Nova 7 - Headset",
+      "PID": "PID_2202",
+      "VID": "VID_1038",
+      "LaunchGroupIds": [ 4 ]
+    }
+  ],
+  "LaunchGroups": [
+    {
+      "Id": 1,
+      "Name": "Work",
+      "LaunchTargets": [
+        {
+          "StartPath": "%ProgramFiles%\\Microsoft Office\\Root\\Office16\\Outlook.exe",
+          "RunningPath": "%ProgramFiles%\\WindowsApps\\Microsoft.OutlookForWindows_1.2026.310.300_x64__8wekyb3d8bbwe\\olk.exe",
+          "Arguments": "/recycle",
+          "StartupDelay": 15000
+        },
+        {
+          "StartPath": "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\MSEdge.exe",
+          "Arguments": "--profile-directory=\"Default\""
+        },
+        {
+          "StartPath": "%LocalAppData%\\Microsoft\\WindowsApps\\MS-Teams.exe",
+          "CloseAfterStart": true,
+          "StartupDelay": 15000
+        },
+        {
+          "StartPath": "%ProgramFiles%\\Microsoft Visual Studio\\2022\\Enterprise\\Common7\\IDE\\DevEnv.exe",
+          "Arguments": "/nosplash",
+          "StartupDelay": 10000
+        },
+        {
+          "StartPath": "%LocalAppData%\\Programs\\Timebox\\Timebox-App.exe"
+        }
+      ]
+    },
+    {
+      "Id": 2,
+      "Name": "FSD",
+      "LaunchTargets": [
+        {
+          "StartPath": "%LocalAppData%\\Programs\\Rocket.Chat\\Rocket.Chat.exe",
+          "CloseAfterStart": true,
+          "StartupDelay": 10000
+        },
+        {
+          "StartPath": "%AppData%\\Zoom\\Bin\\Zoom.exe",
+          "CloseAfterStart": true,
+          "StartupDelay": 15000
+        },
+        {
+          "StartPath": "%ProgramFiles%\\OpenVPN\\bin\\openvpn-gui.exe"
+        }
+      ]
+    },
+    {
+      "Id": 3,
+      "Name": "Logitech",
+      "LaunchTargets": [
+        {
+          "StartPath": "%ProgramFiles%\\LGHub\\System_Tray\\LGHub_System_Tray.exe",
+          "Arguments": "--background"
+        }
+      ]
+    },
+    {
+      "Id": 4,
+      "Name": "SteelSeries",
+      "LaunchTargets": [
+        {
+          "StartPath": "%ProgramFiles%\\SteelSeries\\GG\\SteelSeriesGGClient.exe",
+          "RunningPath": "%ProgramFiles%\\SteelSeries\\GG\\SteelSeriesGG.exe",
+          "CloseAfterStart": true
+        }
+      ]
+    },
+    {
+      "Id": 5,
+      "Name": "Test",
+      "LaunchTargets": [
+        {
+          "StartPath": "%ProgramFiles%\\Microsoft Office\\Root\\Office16\\Outlook.exe",
+          "Arguments": "/recycle",
+          "StartupDelay": 15000
+        }
+      ]
+    }
+  ]
+}

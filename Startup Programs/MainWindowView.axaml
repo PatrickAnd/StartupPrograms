@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewModels="clr-namespace:Startup_Programs.ViewModels"
+        xmlns:localControls="clr-namespace:Startup_Programs.Controls"
+        xmlns:helpers="clr-namespace:Startup_Programs.Helpers"
+        x:Class="Startup_Programs.MainWindowView"
+        x:DataType="viewModels:MainWindowViewModel"
+        Title="{Binding Title}"
+        Foreground="{StaticResource AccentBrush}"
+        Topmost="True"
+        ShowInTaskbar="False"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen"
+        Opened="Window_Opened"
+        Activated="Window_Activated"
+        Deactivated="Window_Deactivated"
+        KeyDown="Window_KeyDown"
+        PointerPressed="Window_PointerPressed"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+	<Window.Resources>
+		<!-- ReSharper disable Xaml.RedundantResource -->
+		<SolidColorBrush x:Key="{x:Static helpers:BorderBrushKeys.Active}" Color="{DynamicResource SystemAccentColor}" Opacity="0.8"/>
+		<SolidColorBrush x:Key="{x:Static helpers:BorderBrushKeys.Inactive}" Color="#3A3A3A" Opacity="0.8"/>
+		<!-- ReSharper restore Xaml.RedundantResource -->
+	</Window.Resources>
+    <!-- ReSharper disable once Xaml.StaticResourceNotResolved -->
+    <Border x:Name="RootBorder" BorderBrush="{StaticResource ActiveBorderBrush}" BorderThickness="1"
+            CornerRadius="8" ClipToBounds="True"
+            Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+		<Grid RowDefinitions="Auto,*">
+			<Grid Grid.Row="0" HorizontalAlignment="Right" Margin="4,4,4,0">
+				<Button Content="&#9881;" Command="{Binding OpenSettingsCommand}"
+                        Padding="6,2" ToolTip.Tip="{Binding SettingsLabel}"/>
+			</Grid>
+
+			<Grid Grid.Row="1">
+				<ItemsControl ItemsSource="{Binding ButtonViewModels}" HorizontalAlignment="Center" VerticalAlignment="Center">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<StackPanel Orientation="Horizontal"/>
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="viewModels:ButtonViewModel">
+							<Button Content="{Binding Description}"
+                                    Command="{Binding PressedCommand}"
+                                    Padding="20" Margin="10,4,10,10"
+                                    Foreground="{StaticResource AccentBrush}"/>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</Grid>
+
+			<Border Grid.Row="0" Grid.RowSpan="2" Background="#55000000" BorderThickness="0" IsVisible="{Binding IsBusy}">
+				<localControls:BusyRing Width="60" Height="60"/>
+			</Border>
+		</Grid>
+	</Border>
+</Window>

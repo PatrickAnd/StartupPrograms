@@ -1,0 +1,6 @@
+﻿.vs
+/Setup/Release
+/Startup Programs/Properties/PublishProfiles/ClickOnceProfile.pubxml.user
+**/bin/
+**/obj/
+installer/Output/

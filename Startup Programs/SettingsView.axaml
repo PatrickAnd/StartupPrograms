@@ -1,0 +1,160 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:viewModels="clr-namespace:Startup_Programs.ViewModels"
+        xmlns:helpers="clr-namespace:Startup_Programs.Helpers"
+        x:Class="Startup_Programs.SettingsView"
+        x:DataType="viewModels:SettingsViewModel"
+        Title="{Binding Title}"
+        Width="760" Height="540"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Activated="Window_Activated"
+        Deactivated="Window_Deactivated"
+        PointerPressed="Window_PointerPressed"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <!-- ReSharper disable Xaml.RedundantResource -->
+        <SolidColorBrush x:Key="{x:Static helpers:BorderBrushKeys.Active}" Color="{DynamicResource SystemAccentColor}" Opacity="0.8"/>
+        <SolidColorBrush x:Key="{x:Static helpers:BorderBrushKeys.Inactive}" Color="#3A3A3A" Opacity="0.8"/>
+        <!-- ReSharper restore Xaml.RedundantResource -->
+    </Window.Resources>
+    <!-- ReSharper disable once Xaml.StaticResourceNotResolved -->
+    <Border x:Name="RootBorder" BorderBrush="{StaticResource ActiveBorderBrush}" BorderThickness="1"
+            CornerRadius="8" ClipToBounds="True"
+            Background="{DynamicResource SystemControlBackgroundAltHighBrush}">
+        <DockPanel Margin="12">
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right"
+                        Margin="0,12,0,0" Spacing="8">
+                <Button Content="Save" Command="{Binding SaveCommand}" Padding="16,6"/>
+                <Button Content="Cancel" Command="{Binding CancelCommand}" Padding="16,6"/>
+            </StackPanel>
+
+            <TabControl>
+                <TabItem Header="Program Groups">
+                    <Grid ColumnDefinitions="220,*">
+                        <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0" Spacing="8">
+                                <Button Content="Add" Command="{Binding AddLaunchGroupCommand}"/>
+                                <Button Content="Remove" Command="{Binding RemoveLaunchGroupCommand}"/>
+                            </StackPanel>
+                            <ListBox ItemsSource="{Binding LaunchGroups}" SelectedItem="{Binding SelectedLaunchGroup}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:LaunchGroup">
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+
+                        <DockPanel Grid.Column="1" IsVisible="{Binding HasSelectedLaunchGroup}">
+                            <TextBox DockPanel.Dock="Top" Text="{Binding SelectedLaunchGroup?.Name}"
+                                     PlaceholderText="Group name" Margin="0,0,0,8"/>
+
+                            <Button DockPanel.Dock="Top" Content="Add Program" Command="{Binding AddProgramCommand}"
+                                    Margin="0,0,0,8" HorizontalAlignment="Left"/>
+
+                            <ScrollViewer x:Name="ProgramsScrollViewer">
+                                <ItemsControl x:Name="ProgramsList" ItemsSource="{Binding ProgramViewModels}" Margin="0,0,8,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="viewModels:ProgramViewModel">
+                                            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4"
+                                                    Padding="8" Margin="0,0,0,8">
+                                                <StackPanel Spacing="4">
+                                                    <TextBox Text="{Binding Target.StartPath}" PlaceholderText="Start path"/>
+                                                    <TextBox Text="{Binding Target.RunningPath}" PlaceholderText="Running path (optional)"/>
+                                                    <TextBox Text="{Binding Target.Arguments}" PlaceholderText="Arguments"/>
+                                                     <StackPanel Orientation="Horizontal" Spacing="12">
+                                                         <CheckBox Content="Launch once per day" IsChecked="{Binding Target.OnlyLaunchOncePerDay}"/>
+                                                         <CheckBox Content="Minimize" IsChecked="{Binding Target.Minimize}"/>
+                                                     </StackPanel>
+                                                     <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+                                                         <DockPanel>
+                                                             <CheckBox DockPanel.Dock="Left" VerticalAlignment="Center"
+                                                                      Content="Close after start" IsChecked="{Binding Target.CloseAfterStart}"/>
+                                                             <TextBox Text="{Binding Target.StartupDelay}" Margin="12,0,0,0"
+                                                                      PlaceholderText="Startup delay (ms)"/>
+                                                         </DockPanel>
+                                                     </Border>
+                                                    <Button Content="Remove" HorizontalAlignment="Right"
+                                                            Command="{Binding RemoveCommand}"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Buttons">
+                    <Grid ColumnDefinitions="220,*">
+                        <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0" Spacing="8">
+                                <Button Content="Add" Command="{Binding AddButtonCommand}"/>
+                                <Button Content="Remove" Command="{Binding RemoveButtonCommand}"/>
+                            </StackPanel>
+                            <ListBox ItemsSource="{Binding Buttons}" SelectedItem="{Binding SelectedButton}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:TriggerButton" x:CompileBindings="False">
+                                        <TextBlock Text="{Binding Description}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="8" IsVisible="{Binding HasSelectedButton}">
+                            <TextBox Text="{Binding SelectedButton?.Name}" PlaceholderText="Name"/>
+                            <TextBox Text="{Binding SelectedButton?.Shortcut}" PlaceholderText="Shortcut key"/>
+
+                            <TextBlock Text="Triggers:" FontWeight="Bold" Margin="0,8,0,0"/>
+                            <ItemsControl ItemsSource="{Binding ButtonGroupOptions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:GroupMembershipOption">
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Devices">
+                    <Grid ColumnDefinitions="220,*">
+                        <DockPanel Grid.Column="0" Margin="0,0,8,0">
+                            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0" Spacing="8">
+                                <Button Content="Add" Command="{Binding AddDeviceCommand}"/>
+                                <Button Content="Remove" Command="{Binding RemoveDeviceCommand}"/>
+                            </StackPanel>
+                            <ListBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:Device" x:CompileBindings="False">
+                                        <TextBlock Text="{Binding Description}"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="8" IsVisible="{Binding HasSelectedDevice}">
+                            <TextBox Text="{Binding SelectedDevice?.Name}" PlaceholderText="Name"/>
+                            <TextBox Text="{Binding SelectedDevice?.Pid}" PlaceholderText="PID"/>
+                            <TextBox Text="{Binding SelectedDevice?.Vid}" PlaceholderText="VID"/>
+
+                            <TextBlock Text="Triggers:" FontWeight="Bold" Margin="0,8,0,0"/>
+                            <ItemsControl ItemsSource="{Binding DeviceGroupOptions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="viewModels:GroupMembershipOption">
+                                        <CheckBox Content="{Binding Name}" IsChecked="{Binding IsSelected}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </Border>
+</Window>
